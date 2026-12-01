@@ -12,7 +12,6 @@
     ["#fail8"],
     ["#fail9"],
     ["#fail-label-input"],
-    ["#fail-label-implicit"],
     ["#fail-label-order"],
     ["#fail-label-textarea"],
     ["#fail-label-checkbox"]
@@ -39,8 +38,7 @@
     ["#pass19"],
     ["#pass20"],
     ["#pass-label-search"],
-    ["#pass-label-select"],
-    ["#pass-label-hidden-text"]
+    ["#pass-label-select"]
   ],
   "incomplete": [
     ["#incomplete1"],

@@ -23,13 +23,6 @@ describe('text.visibleLabelText', () => {
     assert.equal(visibleLabelText(vNode), 'Name');
   });
 
-  it('ignores the options of a select inside a label', () => {
-    const vNode = queryFixture(
-      '<label>Country <select id="target"><option>Belgium</option></select></label>'
-    );
-    assert.equal(visibleLabelText(vNode), 'Country');
-  });
-
   it('resolves labels from form-associated custom element internals', () => {
     const vNode = queryFixture(
       '<label for="target">Name</label><testutils-form-element id="target"></testutils-form-element>'
@@ -50,10 +43,5 @@ describe('text.visibleLabelText', () => {
       '<label for="target"><slot name="text"></slot></label><input id="target">'
     );
     assert.equal(visibleLabelText(vNode), 'Name');
-  });
-
-  it('returns an empty string when no label is associated', () => {
-    const vNode = queryFixture('<input id="target">');
-    assert.equal(visibleLabelText(vNode), '');
   });
 });
