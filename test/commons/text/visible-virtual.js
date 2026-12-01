@@ -245,7 +245,9 @@ describe('text.visible', () => {
       fixture.innerHTML =
         '<label>First<span><select><option>Option</option></select></span>name</label>';
       const tree = axe.utils.getFlattenedTree(fixture);
-      const control = axe.utils.getNodeFromTree(fixture.querySelector('select'));
+      const control = axe.utils.getNodeFromTree(
+        fixture.querySelector('select')
+      );
       assert.equal(
         visibleVirtual(tree[0], false, false, { excludeNode: control }),
         'First name'
