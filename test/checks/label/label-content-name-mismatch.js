@@ -449,40 +449,44 @@ describe('label-content-name-mismatch tests', () => {
   describe('associated HTML labels', () => {
     [
       [
+        'rejects a name that overrides the explicit label',
         '<label for="target">First name</label><input id="target" aria-label="Required">',
         false
       ],
       [
+        'accepts a name containing the visible label',
         '<label for="target">Search</label><input id="target" type="search" aria-label="Search the site">',
         true
       ],
       [
+        'rejects a name that overrides the implicit label',
         '<label>Email <input id="target" aria-label="Contact"></label>',
         false
       ],
       [
+        'compares multiple labels in document order',
         '<label for="target">First</label><label>Last <input id="target" aria-label="Last First"></label>',
         false
       ],
       [
+        'does not treat select options as label text',
         '<label>Country <select id="target" aria-label="Country"><option>Belgium</option></select></label>',
         true
       ],
       [
+        'checks external labels on buttons',
         '<label for="target">Send form</label><button id="target" aria-label="Save">Save</button>',
         false
       ],
       [
+        'preserves the button content check',
         '<label for="target">Save</label><button id="target" aria-label="Save">Send form</button>',
         false
       ]
-    ].forEach(([markup, expected]) => {
-      it(`returns ${expected} for ${markup}`, () => {
+    ].forEach(([description, markup, expected]) => {
+      it(description, () => {
         const vNode = queryFixture(markup);
-        assert.equal(
-          checkEvaluate(vNode.actualNode, options, vNode),
-          expected
-        );
+        assert.equal(checkEvaluate(vNode.actualNode, options, vNode), expected);
       });
     });
 
