@@ -10,7 +10,12 @@
     ["#fail6"],
     ["#fail7"],
     ["#fail8"],
-    ["#fail9"]
+    ["#fail9"],
+    ["#fail-label-input"],
+    ["#fail-label-implicit"],
+    ["#fail-label-order"],
+    ["#fail-label-textarea"],
+    ["#fail-label-checkbox"]
   ],
   "passes": [
     ["#pass1"],
@@ -32,7 +37,10 @@
     ["#pass17"],
     ["#pass18"],
     ["#pass19"],
-    ["#pass20"]
+    ["#pass20"],
+    ["#pass-label-search"],
+    ["#pass-label-select"],
+    ["#pass-label-hidden-text"]
   ],
   "incomplete": [
     ["#incomplete1"],

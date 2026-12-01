@@ -446,6 +446,61 @@ describe('label-content-name-mismatch tests', () => {
     });
   });
 
+  describe('associated HTML labels', () => {
+    [
+      [
+        '<label for="target">First name</label><input id="target" aria-label="Required">',
+        false
+      ],
+      [
+        '<label for="target">Search</label><input id="target" type="search" aria-label="Search the site">',
+        true
+      ],
+      [
+        '<label>Email <input id="target" aria-label="Contact"></label>',
+        false
+      ],
+      [
+        '<label for="target">First</label><label>Last <input id="target" aria-label="Last First"></label>',
+        false
+      ],
+      [
+        '<label>Country <select id="target" aria-label="Country"><option>Belgium</option></select></label>',
+        true
+      ],
+      [
+        '<label for="target">Send form</label><button id="target" aria-label="Save">Save</button>',
+        false
+      ],
+      [
+        '<label for="target">Save</label><button id="target" aria-label="Save">Send form</button>',
+        false
+      ]
+    ].forEach(([markup, expected]) => {
+      it(`returns ${expected} for ${markup}`, () => {
+        const vNode = queryFixture(markup);
+        assert.equal(
+          checkEvaluate(vNode.actualNode, options, vNode),
+          expected
+        );
+      });
+    });
+
+    it('fails an associated label mismatch even for a role with value text', () => {
+      const vNode = queryFixture(
+        '<label for="target">Subscribe</label><input type="checkbox" id="target" aria-label="Notifications">'
+      );
+      assert.isFalse(
+        checkEvaluate.call(
+          checkContext,
+          vNode.actualNode,
+          valueTextOptions,
+          vNode
+        )
+      );
+    });
+  });
+
   describe('options.valueTextRoles', () => {
     valueTextOptions.valueTextRoles.forEach(role => {
       it(`returns undefined when a ${role} has visible text outside its accessible name`, () => {

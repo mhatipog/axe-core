@@ -119,6 +119,27 @@ describe('label-content-name-mismatch-matches tests', () => {
     assert.isFalse(actual);
   });
 
+  it('matches a textbox with a visible associated label and aria-label', () => {
+    const vNode = queryFixture(
+      '<label for="target">First name</label><input id="target" aria-label="Required">'
+    );
+    assert.isTrue(rule.matches(vNode.actualNode, vNode));
+  });
+
+  it('does not match an associated label without an overriding name', () => {
+    const vNode = queryFixture(
+      '<label for="target">First name</label><input id="target">'
+    );
+    assert.isFalse(rule.matches(vNode.actualNode, vNode));
+  });
+
+  it('does not match a textbox whose only label is hidden', () => {
+    const vNode = queryFixture(
+      '<label for="target" hidden>First name</label><input id="target" aria-label="Required">'
+    );
+    assert.isFalse(rule.matches(vNode.actualNode, vNode));
+  });
+
   it('returns false for empty text content', () => {
     const vNode = queryFixture(
       '<button id="target" aria-label="close"></button>'
